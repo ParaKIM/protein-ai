@@ -1,0 +1,12 @@
+# Optional ESMFold2 runtime dependencies.
+# Biohub documents installing esm directly from GitHub. The esm package installs
+# its documented dependencies, including the custom transformers support needed
+# for ESMFold2.
+esm @ git+https://github.com/Biohub/esm.git@main
+
+# CUDA/PyTorch versions must match your GPU, driver, Python version, and OS.
+# Install torch from the official PyTorch selector for your machine:
+# https://pytorch.org/get-started/locally/
+#
+# Example only, do not uncomment blindly:
+# torch

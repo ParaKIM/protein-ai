@@ -1,0 +1,6 @@
+biopython
+numpy
+pandas
+requests
+tqdm
+rich

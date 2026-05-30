@@ -1,0 +1,39 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install minimal dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Confirm repository structure
+        run: |
+          test -f README.md
+          test -f requirements.txt
+          test -f requirements-gpu.txt
+          test -d sequences
+          test -d pdb
+          test -d results
+          test -f scripts/predict_esmfold2.py
+          test -f scripts/batch_predict.py
+          test -f scripts/validate_fasta.py
+          test -f scripts/view_result.py
+
+      - name: Python syntax check
+        run: python -m py_compile scripts/*.py
+
+      - name: Validate FASTA files
+        run: python scripts/validate_fasta.py
